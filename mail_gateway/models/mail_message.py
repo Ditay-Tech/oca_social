@@ -61,7 +61,9 @@ class MailMessage(models.Model):
                             notification.gateway_channel_id.gateway_channel_token,
                             notification.gateway_channel_id.gateway_id.id,
                         )
-                        for notification in messages.gateway_notification_ids
+                        # sudo: the gateway channel may belong to a company
+                        # that is not active
+                        for notification in messages.gateway_notification_ids.sudo()
                     ]
                 )
             else:

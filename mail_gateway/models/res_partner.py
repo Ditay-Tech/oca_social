@@ -64,12 +64,13 @@ class ResPartnerGatewayChannel(models.Model):
         return [r._mail_format() for r in self]
 
     def _mail_format(self):
+        gateway = self.gateway_id.sudo()
         return {
             "id": self.id,
             "name": self.name,
             "gateway": {
-                "id": self.gateway_id.id,
-                "name": self.gateway_id.name,
-                "type": self.gateway_id.gateway_type,
+                "id": gateway.id,
+                "name": gateway.name,
+                "type": gateway.gateway_type,
             },
         }

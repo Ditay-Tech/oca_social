@@ -41,7 +41,8 @@ class MailNotification(models.Model):
                 record,
                 {
                     "gateway_type": record.gateway_type,
-                    "channel_name": record.gateway_channel_id.name,
+                    # sudo: the channel may belong to a company that is not active
+                    "channel_name": record.gateway_channel_id.sudo().name,
                 },
             )
 

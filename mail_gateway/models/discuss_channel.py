@@ -33,6 +33,9 @@ class MailChannel(models.Model):
         if not self:
             return result
         for record in self:
+            # sudo: anyone who can read the channel may see its gateway name
+            # and type, even with another company active (multicompany rule).
+            gateway = record.gateway_id.sudo()
             # store.add() re-dispatches into _to_store() unconditionally
             # (mail/tools/discuss.py:121), so calling it from here recurses.
             # add_records_fields() is what core documents for this case.
@@ -40,12 +43,12 @@ class MailChannel(models.Model):
                 record,
                 {
                     "gateway": {
-                        "id": record.gateway_id.id,
-                        "name": record.gateway_id.name,
-                        "type": record.gateway_id.gateway_type,
+                        "id": gateway.id,
+                        "name": gateway.name,
+                        "type": gateway.gateway_type,
                     },
-                    "gateway_name": record.gateway_id.name,
-                    "gateway_id": record.gateway_id.id,
+                    "gateway_name": gateway.name,
+                    "gateway_id": gateway.id,
                 },
             )
         return result
